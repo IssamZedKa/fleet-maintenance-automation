@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fleet Maintenance Automation — Service Due Alerts</title>
+<meta name="description" content="Track vehicle kilometres, predict service due dates, estimate maintenance cost and send driver and workshop alerts automatically.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#071410;color:#eef7f1}
+a{color:#78ffbe}.wrap{max-width:1180px;margin:auto;padding:28px 18px 56px}
+.hero{padding:34px;border:1px solid #1d4634;border-radius:24px;background:radial-gradient(700px 300px at 85% 0,#14532d66,transparent),linear-gradient(135deg,#0b241a,#071410)}
+.eyebrow{color:#78ffbe;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.02;margin:10px 0}h2{margin:0 0 14px}h3{margin:0 0 8px}
+.sub{color:#b9cec1;max-width:760px;line-height:1.6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.card{background:#0b1f17;border:1px solid #1d4634;border-radius:20px;padding:22px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;color:#b9cec1;margin:12px 0 6px;font-weight:700}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #28543f;background:#071410;color:#fff;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:900;cursor:pointer;background:#22c55e;color:#04120a;margin-top:16px}
+.btn.secondary{background:#123526;color:#dff7e8;border:1px solid #2b6b4c}.btn:active{transform:scale(.98)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.step{padding:14px;border-radius:14px;background:#0e2a1e;border:1px solid #214f39;color:#9fb8aa;text-align:center;font-weight:800}
+.step.on{background:#14532d;color:#fff;border-color:#22c55e}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stat{background:#0e2a1e;border:1px solid #214f39;border-radius:16px;padding:16px}.stat b{font-size:28px;display:block}.stat span{color:#a9c2b2;font-size:13px}
+.badge{display:inline-block;padding:5px 10px;border-radius:999px;font-weight:900;font-size:12px}.overdue{background:#7f1d1d;color:#fecaca}.soon{background:#713f12;color:#fde68a}.ok{background:#14532d;color:#bbf7d0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid #1d4634;text-align:left;vertical-align:top}th{color:#9fd8b8}
+.out{white-space:pre-wrap;background:#04100b;border:1px solid #214f39;border-radius:14px;padding:16px;line-height:1.55;min-height:120px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{background:#0e2a1e;border-radius:14px;padding:14px}.kpi b{font-size:24px;display:block}.kpi span{color:#a9c2b2;font-size:13px}
+.small{color:#9fb8aa;font-size:13px;line-height:1.5}.actions{display:flex;gap:10px;flex-wrap:wrap}.tablewrap{overflow:auto}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.hero{padding:24px}}
+</style></head><body><main class="wrap">
+<section class="hero"><div class="eyebrow">Transport Automation Demo</div><h1>Fleet Maintenance Automation</h1>
+<p class="sub">Enter vehicle kilometres and service history. The workflow predicts when service is due, flags overdue vehicles, estimates cost, and prepares driver + workshop alerts — so trucks never miss maintenance.</p>
+<div class="steps"><div class="step" id="s1">🚚 Vehicle captured</div><div class="step" id="s2">🛣️ Kilometres checked</div><div class="step" id="s3">🔧 Service scored</div><div class="step" id="s4">💬 Alerts ready</div></div></section>
+
+<div class="grid">
+<section class="card"><h2>Vehicle service check</h2>
+<div class="row"><div><label>Plate / fleet ID</label><input id="plate" value="TRK-1042"></div>
+<div><label>Vehicle type</label><select id="type"><option>Truck</option><option>Van</option><option>Trailer tractor</option><option>Pickup</option><option>Bus</option></select></div></div>
+<div class="row"><div><label>Driver</label><input id="driver" value="Youssef El Amrani"></div>
+<div><label>Route / depot</label><input id="depot" value="Casablanca → Agadir"></div></div>
+<div class="row"><div><label>Current kilometres</label><input id="km" type="number" value="148500"></div>
+<div><label>Last service at km</label><input id="lastKm" type="number" value="139000"></div></div>
+<div class="row"><div><label>Service interval (km)</label><input id="interval" type="number" value="10000"></div>
+<div><label>Average km / day</label><input id="perDay" type="number" value="320"></div></div>
+<div class="row"><div><label>Next inspection date</label><input id="inspection" type="date"></div>
+<div><label>Insurance expiry</label><input id="insurance" type="date"></div></div>
+<div class="row"><div><label>Service package</label><select id="package"><option value="1800">Basic — oil + filters</option><option value="3200" selected>Standard — oil, filters, brakes check</option><option value="5500">Full — standard + tyres/alignment</option></select></div>
+<div><label>Currency</label><select id="currency"><option>MAD</option><option>AED</option><option>USD</option><option>EUR</option></select></div></div>
+<button class="btn" id="run">Run automation</button>
+<button class="btn secondary" id="samples">Load sample fleet</button>
+<p class="small">Demo logic runs in your browser. In production this connects to telematics/GPS, Sheets/ERP, WhatsApp and email.</p></section>
+
+<section class="card"><h2>Maintenance result</h2>
+<div class="kpis"><div class="kpi"><span>Status</span><b id="status">—</b></div>
+<div class="kpi"><span>Km remaining</span><b id="remaining">—</b></div>
+<div class="kpi"><span>Estimated cost</span><b id="cost">—</b></div></div>
+<p class="small" id="reason">Run the automation to score this vehicle.</p>
+<h3>Driver / workshop alert</h3><div class="out" id="alert">Your ready-to-send alert will appear here.</div>
+<div class="actions"><button class="btn secondary" id="copy">Copy alert</button><button class="btn secondary" id="csv">Export fleet CSV</button></div>
+</section>
+
+<section class="card full"><h2>Fleet dashboard</h2>
+<div class="stats"><div class="stat"><b id="stTotal">0</b><span>Vehicles</span></div>
+<div class="stat"><b id="stOverdue">0</b><span>Overdue</span></div>
+<div class="stat"><b id="stSoon">0</b><span>Due soon</span></div>
+<div class="stat"><b id="stOk">0</b><span>Healthy</span></div>
+<div class="stat"><b id="stBudget">0</b><span>Upcoming budget</span></div></div>
+<div class="tablewrap"><table><thead><tr><th>Vehicle</th><th>Driver / route</th><th>Km</th><th>Next service</th><th>Status</th><th>Due in</th><th>Cost</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</section></div>
+<p class="small">Built by Issam — AI automation & e-commerce specialist. <a href="https://issamzedka.github.io/issam-services/">Portfolio</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+let fleet=[];
+function daysUntil(date){if(!date)return null;const d=new Date(date+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)}
+function analyse(v){
+ const next=v.lastKm+v.interval, remaining=next-v.km;
+ const dueDays=v.perDay>0?Math.ceil(remaining/v.perDay):null;
+ const insp=daysUntil(v.inspection), ins=daysUntil(v.insurance);
+ let status='Healthy',cls='ok',reasons=[];
+ if(remaining<=0){status='Overdue';cls='overdue';reasons.push(fmt(Math.abs(remaining))+' km past service interval')}
+ else if(remaining<=1500||dueDays<=5){status='Due soon';cls='soon';reasons.push('service due within '+fmt(remaining)+' km')}
+ else reasons.push(fmt(remaining)+' km before next service');
+ if(insp!==null&&insp<=14){reasons.push('inspection in '+insp+' days');if(insp<0){status='Overdue';cls='overdue'}else if(cls==='ok'){status='Due soon';cls='soon'}}
+ if(ins!==null&&ins<=30){reasons.push('insurance expires in '+ins+' days');if(ins<0){status='Overdue';cls='overdue'}else if(cls==='ok'){status='Due soon';cls='soon'}}
+ return {...v,next,remaining,dueDays,status,cls,reasons,cost:v.cost};
+}
+function alertText(v){
+ const urgency=v.status==='Overdue'?'URGENT: service overdue':v.status==='Due soon'?'Service due soon':'Routine maintenance update';
+ return urgency+'\n\nVehicle: '+v.plate+' ('+v.type+')\nDriver: '+v.driver+'\nRoute: '+v.depot+'\nCurrent km: '+fmt(v.km)+'\nNext service at: '+fmt(v.next)+' km ('+(v.remaining<=0?fmt(Math.abs(v.remaining))+' km overdue':fmt(v.remaining)+' km remaining')+')\nEstimated cost: '+v.currency+' '+fmt(v.cost)+'\n\nPlease book the workshop and confirm the appointment. Do not dispatch long routes until maintenance is cleared if overdue.';
+}
+function render(){
+ $('tbody').innerHTML=fleet.map(v=>'<tr><td><b>'+esc(v.plate)+'</b><br>'+esc(v.type)+'</td><td>'+esc(v.driver)+'<br><span class="small">'+esc(v.depot)+'</span></td><td>'+fmt(v.km)+'</td><td>'+fmt(v.next)+' km</td><td><span class="badge '+v.cls+'">'+v.status+'</span></td><td>'+(v.dueDays===null?'—':v.dueDays<=0?'Now':v.dueDays+' days')+'</td><td>'+esc(v.currency)+' '+fmt(v.cost)+'</td></tr>').join('');
+ $('stTotal').textContent=fleet.length;
+ $('stOverdue').textContent=fleet.filter(v=>v.status==='Overdue').length;
+ $('stSoon').textContent=fleet.filter(v=>v.status==='Due soon').length;
+ $('stOk').textContent=fleet.filter(v=>v.status==='Healthy').length;
+ const cur=fleet[0]?.currency||'MAD';
+ $('stBudget').textContent=cur+' '+fmt(fleet.filter(v=>v.status!=='Healthy').reduce((a,v)=>a+v.cost,0));
+}
+function upsert(v){const i=fleet.findIndex(x=>x.plate===v.plate);if(i>=0)fleet[i]=v;else fleet.unshift(v);render()}
+function readForm(){return analyse({plate:$('plate').value.trim()||'TRK-0000',type:$('type').value,driver:$('driver').value.trim(),depot:$('depot').value.trim(),km:+$('km').value||0,lastKm:+$('lastKm').value||0,interval:+$('interval').value||10000,perDay:+$('perDay').value||0,inspection:$('inspection').value,insurance:$('insurance').value,cost:+$('package').value,currency:$('currency').value})}
+async function run(){
+ ['s1','s2','s3','s4'].forEach(id=>$(id).classList.remove('on'));
+ for(const id of ['s1','s2','s3','s4']){$(id).classList.add('on');if(navigator.vibrate)navigator.vibrate(15);await new Promise(r=>setTimeout(r,260))}
+ const v=readForm();upsert(v);
+ $('status').innerHTML='<span class="badge '+v.cls+'">'+v.status+'</span>';
+ $('remaining').textContent=(v.remaining<0?'-':'')+fmt(Math.abs(v.remaining))+' km';
+ $('cost').textContent=v.currency+' '+fmt(v.cost);
+ $('reason').textContent=v.reasons.join(' • ')+(v.dueDays!==null?' • Estimated due: '+(v.dueDays<=0?'now':'in '+v.dueDays+' days'):'');
+ $('alert').textContent=alertText(v);
+}
+function iso(days){const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
+function loadSamples(){
+ fleet=[
+  analyse({plate:'TRK-1042',type:'Truck',driver:'Youssef El Amrani',depot:'Casablanca → Agadir',km:148500,lastKm:139000,interval:10000,perDay:320,inspection:iso(40),insurance:iso(120),cost:3200,currency:'MAD'}),
+  analyse({plate:'VAN-221',type:'Van',driver:'Sara Benali',depot:'Rabat city delivery',km:86200,lastKm:80000,interval:10000,perDay:140,inspection:iso(9),insurance:iso(80),cost:1800,currency:'MAD'}),
+  analyse({plate:'TRK-778',type:'Trailer tractor',driver:'Omar Haddad',depot:'Tangier Port → Casablanca',km:231900,lastKm:220000,interval:10000,perDay:450,inspection:iso(60),insurance:iso(25),cost:5500,currency:'MAD'}),
+  analyse({plate:'PCK-090',type:'Pickup',driver:'Lina Martin',depot:'Marrakech region',km:54100,lastKm:50000,interval:10000,perDay:110,inspection:iso(90),insurance:iso(200),cost:1800,currency:'MAD'})
+ ];render();
+ const v=fleet[0];$('status').innerHTML='<span class="badge '+v.cls+'">'+v.status+'</span>';$('remaining').textContent=fmt(v.remaining)+' km';$('cost').textContent=v.currency+' '+fmt(v.cost);$('reason').textContent=v.reasons.join(' • ');$('alert').textContent=alertText(v);
+}
+$('inspection').value=iso(40);$('insurance').value=iso(120);
+$('run').onclick=run;$('samples').onclick=loadSamples;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('alert').textContent);$('copy').textContent='Copied ✓'}catch(e){const t=document.createElement('textarea');t.value=$('alert').textContent;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('copy').textContent='Copied ✓'}setTimeout(()=>$('copy').textContent='Copy alert',1600)};
+$('csv').onclick=()=>{
+ const rows=[['plate','type','driver','route','current_km','last_service_km','next_service_km','km_remaining','status','due_days','cost','currency'],...fleet.map(v=>[v.plate,v.type,v.driver,v.depot,v.km,v.lastKm,v.next,v.remaining,v.status,v.dueDays,v.cost,v.currency])];
+ const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='fleet-maintenance.csv';a.click();URL.revokeObjectURL(a.href);
+};
+loadSamples();
+</script></body></html>
