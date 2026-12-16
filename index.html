@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fleet Maintenance Automation — Service Due Alerts</title>
 <meta name="description" content="Track vehicle kilometres, predict service due dates, estimate maintenance cost and send driver and workshop alerts automatically.">
-<meta property="og:type" content="website"> <meta property="og:title" content="Fleet Maintenance Automation — Service Due Alerts"> <meta property="og:description" content="Track vehicle kilometres, predict service due dates, estimate maintenance cost and send driver and workshop alerts automatically."> <meta property="og:url" content="https://issamzedka.github.io/fleet-maintenance-automation/"> <meta property="og:image" content="https://issamzedka.github.io/fleet-maintenance-automation/cover.jpg"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:image" content="https://issamzedka.github.io/fleet-maintenance-automation/cover.jpg"> <style>
+<style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#071410;color:#eef7f1}
 a{color:#78ffbe}.wrap{max-width:1180px;margin:auto;padding:28px 18px 56px}
 .hero{padding:34px;border:1px solid #1d4634;border-radius:24px;background:radial-gradient(700px 300px at 85% 0,#14532d66,transparent),linear-gradient(135deg,#0b241a,#071410)}
@@ -23,15 +23,30 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{background:#0e2a1e;border-radius:14px;padding:14px}.kpi b{font-size:24px;display:block}.kpi span{color:#a9c2b2;font-size:13px}
 .small{color:#9fb8aa;font-size:13px;line-height:1.5}.actions{display:flex;gap:10px;flex-wrap:wrap}.tablewrap{overflow:auto}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.hero{padding:24px}}
-</style></head><body><main class="wrap">
-<section class="hero"><div class="eyebrow">Transport Automation Demo</div><h1>Fleet Maintenance Automation</h1>
+*{box-sizing:border-box}html,body{overflow-x:hidden}input,select,textarea{max-width:100%;width:100%}
+/* i18n */
+.langrow{display:flex;justify-content:flex-end;margin-bottom:14px}
+.lang{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;gap:2px;border:1px solid #1e4634;border-radius:999px;padding:3px;background:rgba(12,33,24,.92)}
+.lang button{appearance:none;border:0;background:transparent;color:#a9c4b2;font:inherit;font-weight:800;font-size:.9rem;padding:7px 12px;margin:0;white-space:nowrap;border-radius:999px;cursor:pointer;line-height:1.2}
+.lang button:hover{color:#35d07f}
+.lang button[aria-pressed="true"]{background:#35d07f;color:#04120a}
+.lang button:focus-visible{outline:2px solid #f4c95d;outline-offset:2px}
+td,th{text-align:start}
+button{margin-inline-end:6px}
+.out,input,select,textarea{text-align:start}
+[dir="rtl"] body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+[dir="rtl"] .eyebrow,[dir="rtl"] .badge{letter-spacing:0;text-transform:none}
+[dir="rtl"] .stat b,[dir="rtl"] .kpi b{unicode-bidi:embed}
+@media(max-width:540px){.lang button{padding:6px 8px;font-size:.85rem}.langrow{justify-content:center}}
+</style><meta property="og:image" content="https://issamzedka.github.io/fleet-maintenance-automation/cover.jpg"></head><body><main class="wrap">
+<section class="hero"><div class="langrow"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English"><span aria-hidden="true">🇬🇧</span> English</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</button></div></div><div class="eyebrow">Transport Automation Demo</div><h1>Fleet Maintenance Automation</h1>
 <p class="sub">Enter vehicle kilometres and service history. The workflow predicts when service is due, flags overdue vehicles, estimates cost, and prepares driver + workshop alerts — so trucks never miss maintenance.</p>
 <div class="steps"><div class="step" id="s1">🚚 Vehicle captured</div><div class="step" id="s2">🛣️ Kilometres checked</div><div class="step" id="s3">🔧 Service scored</div><div class="step" id="s4">💬 Alerts ready</div></div></section>
 
 <div class="grid">
 <section class="card"><h2>Vehicle service check</h2>
 <div class="row"><div><label>Plate / fleet ID</label><input id="plate" value="TRK-1042"></div>
-<div><label>Vehicle type</label><select id="type"><option>Truck</option><option>Van</option><option>Trailer tractor</option><option>Pickup</option><option>Bus</option></select></div></div>
+<div><label>Vehicle type</label><select id="type"><option value="Truck">Truck</option><option value="Van">Van</option><option value="Trailer tractor">Trailer tractor</option><option value="Pickup">Pickup</option><option value="Bus">Bus</option></select></div></div>
 <div class="row"><div><label>Driver</label><input id="driver" value="Youssef El Amrani"></div>
 <div><label>Route / depot</label><input id="depot" value="Casablanca → Agadir"></div></div>
 <div class="row"><div><label>Current kilometres</label><input id="km" type="number" value="148500"></div>
@@ -66,6 +81,54 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;
 <p class="small">Built by Issam — AI automation & e-commerce specialist. <a href="https://issamzedka.github.io/issam-services/">Portfolio</a></p>
 </main>
 <script>
+(function(){
+var I18N={"fr": {"Transport Automation Demo": "Démo d'automatisation transport", "Fleet Maintenance Automation": "Entretien de flotte automatisé", "Enter vehicle kilometres and service history. The workflow predicts when service is due, flags overdue vehicles, estimates cost, and prepares driver + workshop alerts — so trucks never miss maintenance.": "Saisissez le kilométrage et l'historique d'entretien : le workflow prévoit la prochaine révision, signale les véhicules en retard, estime le coût et prépare les alertes pour le conducteur et l'atelier — pour qu'aucun camion ne manque son entretien.", "🚚 Vehicle captured": "🚚 Véhicule enregistré", "🛣️ Kilometres checked": "🛣️ Kilométrage vérifié", "🔧 Service scored": "🔧 Entretien évalué", "💬 Alerts ready": "💬 Alertes prêtes", "Vehicle service check": "Contrôle d'entretien du véhicule", "Plate / fleet ID": "Plaque / identifiant de flotte", "Vehicle type": "Type de véhicule", "Truck": "Camion", "Van": "Fourgon", "Trailer tractor": "Tracteur routier", "Pickup": "Pick-up", "Bus": "Bus", "Driver": "Conducteur", "Route / depot": "Itinéraire / dépôt", "Current kilometres": "Kilométrage actuel", "Last service at km": "Dernier entretien à (km)", "Service interval (km)": "Intervalle d'entretien (km)", "Average km / day": "Moyenne km / jour", "Next inspection date": "Prochaine visite technique", "Insurance expiry": "Fin d'assurance", "Service package": "Formule d'entretien", "Basic — oil + filters": "Essentielle — huile + filtres", "Standard — oil, filters, brakes check": "Standard — huile, filtres, contrôle des freins", "Full — standard + tyres/alignment": "Complète — standard + pneus / parallélisme", "Currency": "Devise", "Run automation": "Lancer l'automatisation", "Load sample fleet": "Charger une flotte d'exemple", "Demo logic runs in your browser. In production this connects to telematics/GPS, Sheets/ERP, WhatsApp and email.": "La logique de démo tourne dans votre navigateur. En production, elle se connecte à la télématique/GPS, Sheets/ERP, WhatsApp et à l'e-mail.", "Maintenance result": "Résultat de l'entretien", "Status": "Statut", "Km remaining": "Km restants", "Estimated cost": "Coût estimé", "Run the automation to score this vehicle.": "Lancez l'automatisation pour évaluer ce véhicule.", "Driver / workshop alert": "Alerte conducteur / atelier", "Your ready-to-send alert will appear here.": "Votre alerte prête à envoyer apparaîtra ici.", "Copy alert": "Copier l'alerte", "Export fleet CSV": "Exporter la flotte en CSV", "Fleet dashboard": "Tableau de bord de la flotte", "Vehicles": "Véhicules", "Overdue": "En retard", "Due soon": "Bientôt due", "Healthy": "En règle", "Upcoming budget": "Budget à prévoir", "Vehicle": "Véhicule", "Driver / route": "Conducteur / itinéraire", "Km": "Km", "Next service": "Prochain entretien", "Due in": "Échéance", "Cost": "Coût", "Built by Issam — AI automation & e-commerce specialist.": "Créé par Issam — spécialiste en automatisation IA et e-commerce.", "Portfolio": "Portfolio", "Casablanca → Agadir": "Casablanca → Agadir", "Rabat city delivery": "Livraisons en ville à Rabat", "Tangier Port → Casablanca": "Port de Tanger → Casablanca", "Marrakech region": "Région de Marrakech", "{n} km past service interval": "{n} km au-delà de l'intervalle d'entretien", "service due within {n} km": "entretien à prévoir d'ici {n} km", "{n} km before next service": "{n} km avant le prochain entretien", "inspection in {n} days": "visite technique dans {n} jours", "insurance expires in {n} days": "assurance expirant dans {n} jours", "URGENT: service overdue": "URGENT : entretien en retard", "Service due soon": "Entretien bientôt dû", "Routine maintenance update": "Point d'entretien de routine", "Route": "Itinéraire", "Current km": "Kilométrage actuel", "Next service at": "Prochain entretien à", "{n} km overdue": "{n} km de retard", "{n} km remaining": "{n} km restants", "Please book the workshop and confirm the appointment. Do not dispatch long routes until maintenance is cleared if overdue.": "Merci de réserver l'atelier et de confirmer le rendez-vous. Si l'entretien est en retard, n'envoyez pas le véhicule sur de longs trajets avant sa validation.", "Now": "Maintenant", "now": "maintenant", "{n} days": "{n} jours", "in {n} days": "dans {n} jours", "Estimated due: {when}": "Échéance estimée : {when}", "Copied ✓": "Copié ✓"}, "ar": {"Transport Automation Demo": "عرض تجريبي لأنظمة النقل الذكية", "Fleet Maintenance Automation": "متابعة صيانة الأسطول تلقائياً", "Enter vehicle kilometres and service history. The workflow predicts when service is due, flags overdue vehicles, estimates cost, and prepares driver + workshop alerts — so trucks never miss maintenance.": "أدخل كيلومترات المركبة وسجل صيانتها، وسيتوقع النظام موعد الصيانة القادمة، وينبّهك إلى المركبات المتأخرة، ويقدّر التكلفة، ويجهّز تنبيهات للسائق والورشة — حتى لا تفوت أي شاحنة موعد صيانتها.", "🚚 Vehicle captured": "🚚 تسجيل المركبة", "🛣️ Kilometres checked": "🛣️ فحص الكيلومترات", "🔧 Service scored": "🔧 تقييم الصيانة", "💬 Alerts ready": "💬 التنبيهات جاهزة", "Vehicle service check": "فحص صيانة المركبة", "Plate / fleet ID": "رقم اللوحة / معرّف الأسطول", "Vehicle type": "نوع المركبة", "Truck": "شاحنة", "Van": "فان", "Trailer tractor": "رأس قاطرة", "Pickup": "بيك أب", "Bus": "حافلة", "Driver": "السائق", "Route / depot": "المسار / المستودع", "Current kilometres": "الكيلومترات الحالية", "Last service at km": "آخر صيانة عند (كم)", "Service interval (km)": "الفاصل بين الصيانات (كم)", "Average km / day": "المتوسط اليومي (كم)", "Next inspection date": "موعد الفحص الفني القادم", "Insurance expiry": "انتهاء التأمين", "Service package": "باقة الصيانة", "Basic — oil + filters": "الأساسية — زيت وفلاتر", "Standard — oil, filters, brakes check": "القياسية — زيت وفلاتر وفحص الفرامل", "Full — standard + tyres/alignment": "الكاملة — القياسية مع الإطارات وضبط الزوايا", "Currency": "العملة", "Run automation": "تشغيل النظام", "Load sample fleet": "تحميل أسطول تجريبي", "Demo logic runs in your browser. In production this connects to telematics/GPS, Sheets/ERP, WhatsApp and email.": "تعمل هذه النسخة التجريبية داخل متصفحك، وفي التشغيل الفعلي تتصل بأنظمة تتبع المركبات وGPS وSheets/ERP وواتساب والبريد الإلكتروني.", "Maintenance result": "نتيجة الصيانة", "Status": "الحالة", "Km remaining": "الكيلومترات المتبقية", "Estimated cost": "التكلفة التقديرية", "Run the automation to score this vehicle.": "شغّل النظام لتقييم هذه المركبة.", "Driver / workshop alert": "تنبيه السائق / الورشة", "Your ready-to-send alert will appear here.": "سيظهر هنا التنبيه الجاهز للإرسال.", "Copy alert": "نسخ التنبيه", "Export fleet CSV": "تصدير الأسطول CSV", "Fleet dashboard": "لوحة متابعة الأسطول", "Vehicles": "المركبات", "Overdue": "متأخرة", "Due soon": "قريبة الاستحقاق", "Healthy": "سليمة", "Upcoming budget": "الميزانية القادمة", "Vehicle": "المركبة", "Driver / route": "السائق / المسار", "Km": "كم", "Next service": "الصيانة القادمة", "Due in": "الاستحقاق خلال", "Cost": "التكلفة", "Built by Issam — AI automation & e-commerce specialist.": "من إعداد عصام — مختص في الأنظمة الذكية والتجارة الإلكترونية.", "Portfolio": "معرض الأعمال", "Casablanca → Agadir": "الدار البيضاء ← أكادير", "Rabat city delivery": "توصيل داخل مدينة الرباط", "Tangier Port → Casablanca": "ميناء طنجة ← الدار البيضاء", "Marrakech region": "جهة مراكش", "{n} km past service interval": "تجاوزت فاصل الصيانة بمقدار {n} كم", "service due within {n} km": "الصيانة مستحقة خلال {n} كم", "{n} km before next service": "{n} كم قبل الصيانة القادمة", "inspection in {n} days": "الفحص الفني بعد {n} يوم", "insurance expires in {n} days": "ينتهي التأمين بعد {n} يوم", "URGENT: service overdue": "عاجل: الصيانة متأخرة", "Service due soon": "الصيانة قريبة الاستحقاق", "Routine maintenance update": "تحديث دوري عن الصيانة", "Route": "المسار", "Current km": "الكيلومترات الحالية", "Next service at": "الصيانة القادمة عند", "{n} km overdue": "متأخرة بمقدار {n} كم", "{n} km remaining": "متبقٍّ {n} كم", "Please book the workshop and confirm the appointment. Do not dispatch long routes until maintenance is cleared if overdue.": "يرجى حجز موعد في الورشة وتأكيده، وعدم إرسال المركبة في رحلات طويلة قبل إتمام الصيانة إذا كانت متأخرة.", "Now": "الآن", "now": "الآن", "{n} days": "{n} يوم", "in {n} days": "بعد {n} يوم", "Estimated due: {when}": "الاستحقاق المتوقع: {when}", "Copied ✓": "تم النسخ ✓"}};
+var META={"en": {"title": "Fleet Maintenance Automation — Service Due Alerts", "desc": "Track vehicle kilometres, predict service due dates, estimate maintenance cost and send driver and workshop alerts automatically.", "langLabel": "Language"}, "fr": {"title": "Entretien de flotte automatisé — Alertes d'échéance", "desc": "Suivez le kilométrage des véhicules, prévoyez les échéances d'entretien, estimez les coûts et envoyez automatiquement les alertes au conducteur et à l'atelier.", "langLabel": "Langue"}, "ar": {"title": "متابعة صيانة الأسطول تلقائياً — تنبيهات الاستحقاق", "desc": "تابع كيلومترات المركبات، وتوقّع مواعيد الصيانة، وقدّر التكلفة، وأرسل تنبيهات السائق والورشة تلقائياً.", "langLabel": "اللغة"}};
+var VALUES={"depot": {"en": "Casablanca → Agadir", "fr": "Casablanca → Agadir", "ar": "الدار البيضاء ← أكادير"}};
+var nodes=[];
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+  var p=n.parentElement;
+  if(!p||p.closest('script,style,.lang'))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT;}});
+while(walker.nextNode()){var n=walker.currentNode;nodes.push({n:n,orig:n.nodeValue,key:n.nodeValue.trim().replace(/\s+/g,' ')});}
+var btns=[].slice.call(document.querySelectorAll('.lang button[data-lang]'));
+window.__lang='en';
+window.__trL=function(s,l){var d=I18N[l]||{};return (l==='en'||!d[s])?s:d[s];};
+window.__tr=function(s,vars){var t=window.__trL(s,window.__lang);if(vars)for(var k in vars)t=t.split('{'+k+'}').join(vars[k]);return t;};
+window.__locale=function(){return window.__lang==='fr'?'fr-FR':window.__lang==='ar'?'ar-EG-u-nu-latn':'en-GB';};
+window.__refreshI18n=function(){fleet=fleet.map(function(v){return analyse(v);});render();var v=window.__fleetLast;if(v){v=analyse(v);window.__fleetLast=v;$('status').innerHTML='<span class="badge '+v.cls+'">'+__tr(v.status)+'</span>';$('remaining').textContent=(v.remaining<0?'-':'')+fmt(Math.abs(v.remaining))+' km';$('cost').textContent=v.currency+' '+fmt(v.cost);$('reason').textContent=v.reasons.join(' • ')+(v.dueDays!==null?' • '+__tr('Estimated due: {when}',{when:v.dueDays<=0?__tr('now'):__tr('in {n} days',{n:v.dueDays})}):'');$('alert').textContent=alertText(v);}};
+function setLang(l,first){
+  if(['en','fr','ar'].indexOf(l)<0)l='en';
+  window.__lang=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  var dict=I18N[l]||{};
+  nodes.forEach(function(it){
+    if(l==='en'||!dict[it.key]){it.n.nodeValue=it.orig;}
+    else{var lead=it.orig.match(/^\s*/)[0],tail=it.orig.match(/\s*$/)[0];it.n.nodeValue=lead+dict[it.key]+tail;}
+  });
+  Object.keys(VALUES).forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;var v=VALUES[id];
+    if(el.value===v.en||el.value===v.fr||el.value===v.ar)el.value=v[l];
+  });
+  var m=META[l];
+  document.title=m.title;
+  var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',m.desc);
+  var ogt=document.querySelector('meta[property="og:title"]');if(ogt)ogt.setAttribute('content',m.ogTitle||m.title);
+  var ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.setAttribute('content',m.desc);
+  var sw=document.querySelector('.lang');if(sw)sw.setAttribute('aria-label',m.langLabel);
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
+  try{localStorage.setItem('zedkaLang',l);}catch(e){}
+  if(!first){try{window.__refreshI18n();}catch(e){}}
+}
+btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+var start='en';
+try{var q=new URLSearchParams(location.search).get('lang');start=q||localStorage.getItem('zedkaLang')||'en';}catch(e){}
+setLang(start,true);
+})();
+</script>
+<script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString('en-US');
@@ -76,19 +139,19 @@ function analyse(v){
  const dueDays=v.perDay>0?Math.ceil(remaining/v.perDay):null;
  const insp=daysUntil(v.inspection), ins=daysUntil(v.insurance);
  let status='Healthy',cls='ok',reasons=[];
- if(remaining<=0){status='Overdue';cls='overdue';reasons.push(fmt(Math.abs(remaining))+' km past service interval')}
- else if(remaining<=1500||dueDays<=5){status='Due soon';cls='soon';reasons.push('service due within '+fmt(remaining)+' km')}
- else reasons.push(fmt(remaining)+' km before next service');
- if(insp!==null&&insp<=14){reasons.push('inspection in '+insp+' days');if(insp<0){status='Overdue';cls='overdue'}else if(cls==='ok'){status='Due soon';cls='soon'}}
- if(ins!==null&&ins<=30){reasons.push('insurance expires in '+ins+' days');if(ins<0){status='Overdue';cls='overdue'}else if(cls==='ok'){status='Due soon';cls='soon'}}
+ if(remaining<=0){status='Overdue';cls='overdue';reasons.push(__tr('{n} km past service interval',{n:fmt(Math.abs(remaining))}))}
+ else if(remaining<=1500||dueDays<=5){status='Due soon';cls='soon';reasons.push(__tr('service due within {n} km',{n:fmt(remaining)}))}
+ else reasons.push(__tr('{n} km before next service',{n:fmt(remaining)}));
+ if(insp!==null&&insp<=14){reasons.push(__tr('inspection in {n} days',{n:insp}));if(insp<0){status='Overdue';cls='overdue'}else if(cls==='ok'){status='Due soon';cls='soon'}}
+ if(ins!==null&&ins<=30){reasons.push(__tr('insurance expires in {n} days',{n:ins}));if(ins<0){status='Overdue';cls='overdue'}else if(cls==='ok'){status='Due soon';cls='soon'}}
  return {...v,next,remaining,dueDays,status,cls,reasons,cost:v.cost};
 }
 function alertText(v){
- const urgency=v.status==='Overdue'?'URGENT: service overdue':v.status==='Due soon'?'Service due soon':'Routine maintenance update';
- return urgency+'\n\nVehicle: '+v.plate+' ('+v.type+')\nDriver: '+v.driver+'\nRoute: '+v.depot+'\nCurrent km: '+fmt(v.km)+'\nNext service at: '+fmt(v.next)+' km ('+(v.remaining<=0?fmt(Math.abs(v.remaining))+' km overdue':fmt(v.remaining)+' km remaining')+')\nEstimated cost: '+v.currency+' '+fmt(v.cost)+'\n\nPlease book the workshop and confirm the appointment. Do not dispatch long routes until maintenance is cleared if overdue.';
+ const urgency=__tr(v.status==='Overdue'?'URGENT: service overdue':v.status==='Due soon'?'Service due soon':'Routine maintenance update');
+ return urgency+'\n\n'+__tr('Vehicle')+': '+v.plate+' ('+__tr(v.type)+')\n'+__tr('Driver')+': '+v.driver+'\n'+__tr('Route')+': '+__tr(v.depot)+'\n'+__tr('Current km')+': '+fmt(v.km)+'\n'+__tr('Next service at')+': '+fmt(v.next)+' km ('+(v.remaining<=0?__tr('{n} km overdue',{n:fmt(Math.abs(v.remaining))}):__tr('{n} km remaining',{n:fmt(v.remaining)}))+')\n'+__tr('Estimated cost')+': '+v.currency+' '+fmt(v.cost)+'\n\n'+__tr('Please book the workshop and confirm the appointment. Do not dispatch long routes until maintenance is cleared if overdue.');
 }
 function render(){
- $('tbody').innerHTML=fleet.map(v=>'<tr><td><b>'+esc(v.plate)+'</b><br>'+esc(v.type)+'</td><td>'+esc(v.driver)+'<br><span class="small">'+esc(v.depot)+'</span></td><td>'+fmt(v.km)+'</td><td>'+fmt(v.next)+' km</td><td><span class="badge '+v.cls+'">'+v.status+'</span></td><td>'+(v.dueDays===null?'—':v.dueDays<=0?'Now':v.dueDays+' days')+'</td><td>'+esc(v.currency)+' '+fmt(v.cost)+'</td></tr>').join('');
+ $('tbody').innerHTML=fleet.map(v=>'<tr><td><b>'+esc(v.plate)+'</b><br>'+esc(__tr(v.type))+'</td><td>'+esc(v.driver)+'<br><span class="small">'+esc(__tr(v.depot))+'</span></td><td>'+fmt(v.km)+'</td><td>'+fmt(v.next)+' km</td><td><span class="badge '+v.cls+'">'+__tr(v.status)+'</span></td><td>'+(v.dueDays===null?'—':v.dueDays<=0?__tr('Now'):__tr('{n} days',{n:v.dueDays}))+'</td><td>'+esc(v.currency)+' '+fmt(v.cost)+'</td></tr>').join('');
  $('stTotal').textContent=fleet.length;
  $('stOverdue').textContent=fleet.filter(v=>v.status==='Overdue').length;
  $('stSoon').textContent=fleet.filter(v=>v.status==='Due soon').length;
@@ -101,11 +164,11 @@ function readForm(){return analyse({plate:$('plate').value.trim()||'TRK-0000',ty
 async function run(){
  ['s1','s2','s3','s4'].forEach(id=>$(id).classList.remove('on'));
  for(const id of ['s1','s2','s3','s4']){$(id).classList.add('on');if(navigator.vibrate)navigator.vibrate(15);await new Promise(r=>setTimeout(r,260))}
- const v=readForm();upsert(v);
- $('status').innerHTML='<span class="badge '+v.cls+'">'+v.status+'</span>';
+ const v=readForm();window.__fleetLast=v;upsert(v);
+ $('status').innerHTML='<span class="badge '+v.cls+'">'+__tr(v.status)+'</span>';
  $('remaining').textContent=(v.remaining<0?'-':'')+fmt(Math.abs(v.remaining))+' km';
  $('cost').textContent=v.currency+' '+fmt(v.cost);
- $('reason').textContent=v.reasons.join(' • ')+(v.dueDays!==null?' • Estimated due: '+(v.dueDays<=0?'now':'in '+v.dueDays+' days'):'');
+ $('reason').textContent=v.reasons.join(' • ')+(v.dueDays!==null?' • '+__tr('Estimated due: {when}',{when:v.dueDays<=0?__tr('now'):__tr('in {n} days',{n:v.dueDays})}):'');
  $('alert').textContent=alertText(v);
 }
 function iso(days){const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
@@ -116,11 +179,11 @@ function loadSamples(){
   analyse({plate:'TRK-778',type:'Trailer tractor',driver:'Omar Haddad',depot:'Tangier Port → Casablanca',km:231900,lastKm:220000,interval:10000,perDay:450,inspection:iso(60),insurance:iso(25),cost:5500,currency:'MAD'}),
   analyse({plate:'PCK-090',type:'Pickup',driver:'Lina Martin',depot:'Marrakech region',km:54100,lastKm:50000,interval:10000,perDay:110,inspection:iso(90),insurance:iso(200),cost:1800,currency:'MAD'})
  ];render();
- const v=fleet[0];$('status').innerHTML='<span class="badge '+v.cls+'">'+v.status+'</span>';$('remaining').textContent=fmt(v.remaining)+' km';$('cost').textContent=v.currency+' '+fmt(v.cost);$('reason').textContent=v.reasons.join(' • ');$('alert').textContent=alertText(v);
+ const v=fleet[0];window.__fleetLast=v;$('status').innerHTML='<span class="badge '+v.cls+'">'+__tr(v.status)+'</span>';$('remaining').textContent=fmt(v.remaining)+' km';$('cost').textContent=v.currency+' '+fmt(v.cost);$('reason').textContent=v.reasons.join(' • ');$('alert').textContent=alertText(v);
 }
 $('inspection').value=iso(40);$('insurance').value=iso(120);
 $('run').onclick=run;$('samples').onclick=loadSamples;
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('alert').textContent);$('copy').textContent='Copied ✓'}catch(e){const t=document.createElement('textarea');t.value=$('alert').textContent;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('copy').textContent='Copied ✓'}setTimeout(()=>$('copy').textContent='Copy alert',1600)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('alert').textContent);$('copy').textContent=__tr('Copied ✓')}catch(e){const t=document.createElement('textarea');t.value=$('alert').textContent;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('copy').textContent=__tr('Copied ✓')}setTimeout(()=>$('copy').textContent=__tr('Copy alert'),1600)};
 $('csv').onclick=()=>{
  const rows=[['plate','type','driver','route','current_km','last_service_km','next_service_km','km_remaining','status','due_days','cost','currency'],...fleet.map(v=>[v.plate,v.type,v.driver,v.depot,v.km,v.lastKm,v.next,v.remaining,v.status,v.dueDays,v.cost,v.currency])];
  const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
